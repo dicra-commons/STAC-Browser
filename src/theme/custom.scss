@@ -1,0 +1,417 @@
+// ─────────────────────────────────────────────────────────
+// DiCRA theme
+//
+// Ported from the Vue 2 / Bootstrap 4 fork. Bootstrap 5 exposes the theme
+// colours as plain variables ($primary, $dark, …) rather than through
+// map-get($theme-colors, …), and the spacing variable is $block-gap.
+//
+// The v5 header (sticky, scroll-aware) is left structurally alone; only its
+// surface styling is themed here.
+// ─────────────────────────────────────────────────────────
+
+$primary-color: $primary;
+$primary-color-dark: darken($primary-color, 7%);
+
+body {
+  background: linear-gradient(135deg, rgba($primary, 0.12), rgba(31, 35, 41, 0.1)),
+    radial-gradient(circle at top, rgba($primary, 0.2), transparent 40%) fixed;
+  min-height: 100vh;
+}
+
+#app,
+#stac-browser {
+  font-family: $font-family-sans-serif;
+}
+
+#stac-browser {
+  background: rgba(253, 252, 251, 0.95);
+  border-radius: $border-radius * 1.4;
+  padding: $block-gap;
+  margin: $block-gap auto;
+  box-shadow:
+    0 40px 100px rgba(16, 21, 27, 0.15),
+    0 10px 25px rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(6px);
+}
+
+#stac-browser > header {
+  // The sticky header MUST stay opaque: it is pinned over scrolling content,
+  // and a transparent one lets cards show through the gap between the .site
+  // and .page rows. Match the #stac-browser surface rather than the body.
+  background: rgba(253, 252, 251, 0.97);
+  border-radius: $border-radius;
+
+  // Layout of .site (including how the title wraps on small screens) is
+  // upstream's - see theme/page.scss. Only its surface is themed here;
+  // re-imposing flex order/flex-basis here is what broke mobile.
+  .site {
+    border-bottom: none;
+    padding: 0.85rem 1.5rem;
+  }
+
+  .page {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(249, 246, 242, 0.96));
+    border-radius: $border-radius;
+    padding: 0.85rem 1.5rem;
+    box-shadow: 0 12px 26px rgba(15, 17, 19, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+
+    .title h1 {
+      font-weight: 700;
+      color: $dark;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    // On the root catalog the page title repeats the site title verbatim.
+    // Keep the row (it carries the actions) and drop the duplicate heading.
+    &.is-root .title {
+      display: none;
+    }
+  }
+}
+
+// Content surfaces. The router views render either <main class="…"> or,
+// for Catalog/Item, a plain <div class="cc|item">.
+#stac-browser > main,
+#stac-browser > .cc,
+#stac-browser > .item {
+  display: block;
+  background: white;
+  border-radius: $border-radius;
+  padding: 2rem;
+  margin-top: $block-gap;
+  box-shadow: 0 30px 60px rgba(14, 17, 20, 0.1);
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 40px 75px rgba(14, 17, 20, 0.15);
+  }
+
+  > .row {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  > .row > [class*='col'] {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+}
+
+#stac-browser {
+  .btn-primary {
+    // Never lighter than $primary itself: white label text is only AA-legible
+    // from $primary downwards (see theme/variables.scss).
+    background: linear-gradient(120deg, $primary-color, $primary-color-dark);
+    border: none;
+    color: #fff;
+    box-shadow: 0 10px 25px rgba($primary-color, 0.3);
+
+    &:hover,
+    &:focus,
+    &:active {
+      background: linear-gradient(120deg, darken($primary-color, 4%), darken($primary-color, 12%));
+      border-color: darken($primary-color, 12%);
+      color: #fff;
+    }
+  }
+
+  .btn-outline-primary {
+    color: $primary-color;
+    border-color: rgba($primary-color, 0.8);
+    border-width: 2px;
+    font-weight: 600;
+    background-color: transparent;
+
+    &:hover,
+    &:focus,
+    &.active,
+    &:active {
+      color: #fff;
+      background-color: $primary-color;
+      border-color: $primary-color-dark;
+      box-shadow: 0 10px 25px rgba($primary-color, 0.2);
+    }
+  }
+
+  .alert,
+  .toast {
+    background: linear-gradient(140deg, rgba($body-bg, 0.95), rgba(255, 255, 255, 0.9));
+    border-radius: $border-radius;
+    border: 1px solid rgba($primary-color, 0.35);
+    color: $dark;
+    box-shadow: 0 20px 45px rgba(16, 21, 27, 0.12);
+
+    .btn-close {
+      opacity: 0.75;
+
+      &:hover { opacity: 1; }
+    }
+  }
+
+  .toast-header {
+    background: rgba($body-bg, 0.95);
+    border-bottom-color: rgba($primary-color, 0.2);
+    color: $dark;
+  }
+}
+
+#stac-browser .actions .btn-group .btn {
+  font-weight: 600;
+  text-transform: none;
+  border-radius: 999px !important;
+  padding: 0.35rem 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  box-shadow: 0 10px 20px rgba(12, 17, 22, 0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover,
+  &:focus {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 25px rgba(12, 17, 22, 0.18);
+  }
+}
+
+// The site header buttons sit on the coloured header band and get their own
+// treatment from Bootstrap's `header` variant - don't put a light shadow there.
+#stac-browser > header .site .actions .btn-group .btn {
+  box-shadow: none;
+}
+
+#stac-browser > header nav.actions.navigation .btn-group {
+  gap: 0.5rem;
+}
+
+#stac-browser .card,
+#stac-browser .list-group-item {
+  border-radius: $border-radius;
+  border: none;
+  background: white;
+  box-shadow: 0 20px 45px rgba(10, 18, 24, 0.07);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 25px 55px rgba(10, 18, 24, 0.12);
+  }
+}
+
+#stac-browser .list-group-item {
+  border-radius: $border-radius - 0.25rem;
+  margin-bottom: 0.75rem;
+}
+
+#stac-browser .badge {
+  border-radius: 999px;
+  padding: 0.25rem 0.75rem;
+}
+
+#stac-browser .maps-preview .nav-pills > li {
+  border-radius: 999px;
+}
+
+#stac-browser .map-container {
+  position: relative;
+  border-radius: $border-radius * 1.1;
+  padding: 0.15rem;
+  background: transparent;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+#stac-browser .map {
+  position: relative;
+  border-radius: inherit;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  height: 420px;
+  background: transparent;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+#stac-browser .map-container .popover-target {
+  border-radius: 999px;
+}
+
+#stac-browser .map-container .map-popover {
+  border-radius: $border-radius;
+  border: none;
+  background: rgba(16, 18, 22, 0.92);
+  color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 25px 60px rgba(5, 7, 10, 0.45);
+
+  .popover-header {
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.55);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .popover-body {
+    background: transparent;
+  }
+
+  .btn-danger {
+    border-radius: 999px;
+    border: none;
+    padding: 0.35rem 1.25rem;
+    box-shadow: 0 15px 35px rgba(220, 53, 69, 0.45);
+  }
+}
+
+#stac-browser .map .ol-control button {
+  background: rgba(253, 252, 251, 0.92);
+  color: $dark;
+  border-radius: 999px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+
+  &:hover {
+    background: $primary-color;
+    color: white;
+  }
+}
+
+#stac-browser .map .ol-scale-line {
+  border-radius: 999px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+#stac-browser .map .ol-overlaycontainer-stopevent,
+#stac-browser .map .ol-attribution,
+#stac-browser .map .ol-rotate {
+  border-radius: $border-radius;
+  background: transparent;
+  box-shadow: none;
+  color: $dark;
+
+  a {
+    color: $primary-color;
+    text-decoration: none;
+
+    &:hover { color: darken($primary-color, 5%); }
+  }
+}
+
+#stac-browser footer {
+  background: transparent;
+  color: $secondary;
+  font-weight: 500;
+}
+
+#stac-browser .global-error .alert {
+  border-radius: $border-radius;
+  box-shadow: 0 15px 35px rgba(220, 53, 69, 0.2);
+}
+
+#stac-browser .multiselect__tags,
+#stac-browser .multiselect__single {
+  border-radius: 999px;
+  border-color: rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+// ─────────────────────────────────────────────────────────
+// Responsive
+// ─────────────────────────────────────────────────────────
+
+@media (max-width: 1200px) {
+  #stac-browser {
+    padding: $block-gap * 0.75;
+    margin-block: 1.25rem;
+  }
+
+  #stac-browser > header .site,
+  #stac-browser > header .page {
+    padding: 1.25rem 1.5rem;
+  }
+}
+
+@media (max-width: 992px) {
+  #stac-browser {
+    padding: 1.25rem;
+    border-radius: $border-radius;
+  }
+
+  #stac-browser .card-grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 0.75rem;
+  }
+
+  #stac-browser .items-toolbar {
+    flex-direction: column;
+
+    .items-toolbar__filter-toggle {
+      margin-left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .items-toolbar__pagination {
+      width: 100%;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    background-position: center top;
+  }
+
+  #stac-browser {
+    padding: 1rem;
+    margin-block: 0.5rem;
+  }
+
+  #stac-browser > header .site,
+  #stac-browser > header .page {
+    padding: 0.75rem 1rem;
+  }
+
+  #stac-browser > main,
+  #stac-browser > .cc,
+  #stac-browser > .item {
+    padding: 1.25rem;
+  }
+
+  #stac-browser .map {
+    height: 320px;
+  }
+
+  #stac-browser .card-grid .catalog-card {
+    min-height: 160px;
+  }
+
+  #stac-browser .items-pagination-bottom {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 576px) {
+  #stac-browser .items .items-toolbar__pagination {
+    min-width: 0;
+  }
+}
+
+// Filter form actions (item filter / search filter)
+#stac-browser .filter .card-footer {
+  justify-content: flex-end;
+
+  .btn {
+    border-radius: 999px;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+  }
+}

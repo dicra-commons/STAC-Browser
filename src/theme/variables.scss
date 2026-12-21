@@ -1,0 +1,136 @@
+// ─────────────────────────────────────────────────────────
+// Default themes for STAC Browser (light and dark mode).
+//
+// Most of the variables below are Bootstrap variables.
+// For Bootstrap's full variable reference see:
+//   Light: https://github.com/twbs/bootstrap/blob/main/scss/_variables.scss
+//   Dark:  https://github.com/twbs/bootstrap/blob/main/scss/_variables-dark.scss
+//
+// For simplicity we just provide some common options as default,
+// but you can override all Bootstrap SASS variables.
+// ─────────────────────────────────────────────────────────
+
+@import "bootstrap/scss/_functions";
+
+// ─────────────────────────────────────────────────────────
+// GENERAL — color-neutral settings that apply in both modes
+// ─────────────────────────────────────────────────────────
+
+// STAC Browser custom variables
+$logo-height: 2.25rem;
+// Margin between the main sections of the page (header, content, footer)
+$block-gap: 1.5rem;
+// Padding for the code blocks
+$code-padding: 1rem;
+// Margin at the top of the page (for a custom header)
+$header-margin: 0px;
+// Max. icon size
+$max-icon-size: 48px;
+
+// Minimum contrast ratio (WCAG AA = 4.5, AA large = 3)
+// Raised to the real AA threshold so Bootstrap's computed text/fill pairs
+// (button labels, badges) are held to it rather than to large-text contrast.
+$min-contrast-ratio: 4.5;
+
+// Breakpoints for responsive design
+$grid-breakpoints: (
+  xs: 0,
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1100px,
+  xxl: 1600px,
+  xxxl: 2500px
+);
+
+// Font size
+$font-size-base: 1rem;
+// Fonts for normal text
+$font-family-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+// Fonts for headings
+$headings-font-family: $font-family-sans-serif;
+// Fonts for code
+$font-family-monospace: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+// Heading sizes
+$h1-font-size: 2rem;
+$h1-font-weight: 600;
+$h2-font-size: 1.6rem;
+$h2-font-weight: 600;
+$h3-font-size: 1.4rem;
+$h4-font-size: 1.2rem;
+
+// Link decoration (non-color)
+$link-decoration: none;
+$link-hover-decoration: underline;
+
+// Border radius
+$border-radius: 1rem;
+
+// ─────────────────────────────────────────────────────────
+// LIGHT MODE — colors and color-derived values
+// ─────────────────────────────────────────────────────────
+
+// Background and text default colors
+$body-bg: #f5f2ef;
+$body-color: #1b1f24;
+
+// Theme colors
+$primary:   #A35D39; // AA-legible terracotta: 5.02:1 on white (was #C47B55 at 3.33:1)
+$secondary: #4f5b67;
+$success:   #29b574;
+$info:      #0a9ea9;
+$warning:   #ffb347;
+$danger:    #dc3545;
+$light:     #fdfcfb; // light means muted
+$dark:      #20262d; // dark means highlighted
+
+// Heading colors
+$h1-color: #12161c;
+$subheadings-color: #6c757d; // h2 only
+
+// Link colors
+$link-color: $primary;
+$link-hover-color: darken($link-color, 20%);
+
+@import 'bootstrap/scss/_variables';
+
+// Main/top header of the website
+$header: #fdfcfb; // cream band, matching the DiCRA card stock
+$header-background: linear-gradient(to bottom,
+  color-mix(in srgb, var(--sb-header) 85%, #fff),
+  var(--sb-header),
+  color-mix(in srgb, var(--sb-header) 85%, #000)
+);
+$header-position: sticky; // sticky or static
+$header-font-size: 1.5rem;
+$header-font-weight: 600;
+$header-text-shadow: none;
+
+$header-contrast: color-contrast($header);
+$header-color: shade-color($header, 80%); // light header, so shade rather than tint
+$header-hover-color: $header-contrast;
+
+$header-button-background: transparent;
+$header-button-border-color: $header-color;
+$header-hover-button-border-color: $header-hover-color;
+$header-button-hover-background: rgba($header-contrast, 0.15);
+$header-button-active-background: rgba($header-contrast, 0.25);
+
+// ─────────────────────────────────────────────────────────
+// DARK MODE
+// ─────────────────────────────────────────────────────────
+// Bootstrap computes sensible defaults from the light-mode
+// theme colors above, so we only have some default listed here.
+// Override what you need from the Bootstrap variables (see above).
+// ─────────────────────────────────────────────────────────
+
+$body-bg-dark: #212529;
+$body-color-dark: #dee2e6;
+
+$h1-color-dark: inherit;
+$subheadings-color-dark: lighten($secondary, 10%);
+
+$link-hover-color-dark: $body-color-dark;
+
+@import 'bootstrap/scss/_variables-dark';

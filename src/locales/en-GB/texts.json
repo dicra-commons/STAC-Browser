@@ -1,0 +1,96 @@
+{
+  "actions": {},
+  "anonymized": {
+    "title": "Anonymised"
+  },
+  "assets": {
+    "alternate": {},
+    "copyUrl": {},
+    "download": {},
+    "role": {}
+  },
+  "authentication": {
+    "button": {},
+    "schemeTypes": {}
+  },
+  "catalog": {},
+  "catalogs": {
+    "filterByTitle": "Filter catalogues by title",
+    "filterByTitleAndMore": "Filter catalogues by title, description or keywords",
+    "noMatches": "No catalogues match the given search criteria."
+  },
+  "checkbox": {},
+  "copyErrors": {},
+  "deprecation": {},
+  "errors": {
+    "labels": {},
+    "noExternalAccess": "Accessing external catalogues is not allowed!"
+  },
+  "exampleCode": {},
+  "favorites": {
+    "exportFormats": {}
+  },
+  "features": {},
+  "fullscreen": {},
+  "goBack": {},
+  "goToCollection": {},
+  "goToParent": {},
+  "index": {
+    "catalog": "Catalogue",
+    "specifyCatalog": "Please specify a STAC Catalogue or API..."
+  },
+  "items": {},
+  "manage": {},
+  "mapping": {
+    "attribution": {},
+    "bboxSelect": {
+      "error": {}
+    },
+    "displayLimit": {},
+    "layers": {},
+    "location": {},
+    "zoom": {
+      "in": {},
+      "out": {}
+    }
+  },
+  "metadata": {},
+  "multiselect": {},
+  "pagination": {},
+  "programming": {},
+  "protocol": {
+    "s3": {}
+  },
+  "providers": {
+    "role": {}
+  },
+  "read": {},
+  "search": {
+    "arrayInput": {},
+    "logical": {},
+    "tabs": {}
+  },
+  "sidebar": {
+    "switchCatalog": "Switch Catalogue"
+  },
+  "sort": {
+    "asc": {},
+    "desc": {}
+  },
+  "source": {
+    "language": {},
+    "share": {},
+    "validationParams": {},
+    "validationReport": {}
+  },
+  "stacCatalog": "Catalogue | Catalogues",
+  "table": {
+    "sort": {}
+  },
+  "tree": {},
+  "view": {
+    "list": {},
+    "tiles": {}
+  },
+  "widgets": {}
+}
